@@ -5,3 +5,7 @@ dtparam=i2s=on
 dtparam=spi=on
 dtparam=audio=on
 
+# Enable automatic camera detection and IMX708 overlay for Camera Module 3
+camera_auto_detect=1
+dtoverlay=imx708
+

@@ -1,4 +1,4 @@
-from ubuntu:18.04
+FROM ubuntu:18.04
 
 USER root
 
@@ -26,11 +26,21 @@ RUN \
       asciidoc \
       dblatex \
       graphviz \
-      python-matplotlib && \
+      python-matplotlib \
+      coreutils \
+      ccache \
+      sudo \
+      dosfstools \
+      e2fsprogs \
+      sed \
+      fdisk && \
     rm -rf /var/lib/apt/lists/*  && \
     useradd -ms /bin/bash build && \
+    echo "build ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers && \
     mkdir -p /build && \
     chown -R build:build  /build
+
+RUN cp /bin/sed /usr/bin/sed && ln -sf /bin/mkdir /usr/bin/mkdir
 
 USER build
 

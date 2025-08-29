@@ -1,0 +1,41 @@
+#!/bin/bash
+
+PROG="/usr/bin/libcamera-bridge"
+OUTDEV="/dev/video10"
+
+test -x ${PROG} || exit 0
+
+start() {
+    msg_begin "Starting libcamera-bridge"
+    ${PROG} -v 0 -o ${OUTDEV} &>/var/log/libcamera-bridge.log &
+    test $? == 0 && msg_done || msg_fail
+}
+
+stop() {
+    msg_begin "Stopping libcamera-bridge"
+    pkill -f "libcamera-bridge -v 0 -o ${OUTDEV}"
+    msg_done
+}
+
+case "$1" in
+    start)
+        start
+        ;;
+
+    stop)
+        stop
+        ;;
+
+    restart)
+        stop
+        start
+        ;;
+
+    *)
+        echo "Usage: $0 {start|stop|restart}"
+        exit 1
+esac
+
+exit 0
+
+

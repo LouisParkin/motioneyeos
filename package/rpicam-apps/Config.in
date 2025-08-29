@@ -1,0 +1,10 @@
+config BR2_PACKAGE_RPICAM_APPS
+	bool "rpicam-apps (libcamera-apps)"
+	depends on BR2_PACKAGE_LIBCAMERA
+	help
+	  Raspberry Pi libcamera-based camera applications, including
+	  libcamera-hello, libcamera-still, libcamera-vid and libcamera-bridge.
+
+	  https://github.com/raspberrypi/rpicam-apps
+
+

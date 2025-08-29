@@ -1,4 +1,5 @@
-bcm2835-v4l2 max_video_width=1920 max_video_height=1200
+# Use v4l2loopback for libcamera bridge; legacy bcm2835-v4l2 is not used with libcamera
+v4l2loopback
 bcm2835-wdt
 i2c-bcm2708
 i2c-dev
